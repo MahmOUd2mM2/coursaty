@@ -360,13 +360,13 @@ class CoursatyAPIClient {
 
   // --- COMMENTS ---
   async getComments(courseId) {
-    return this.request(`/api/comments/${courseId}`, { method: 'GET' });
+    return this.request(`/api/courses/${courseId}/comments`, { method: 'GET' });
   }
 
   async addComment(courseId, content) {
-    return this.request('/api/comments', {
+    return this.request(`/api/courses/${courseId}/comments`, {
       method: 'POST',
-      body: JSON.stringify({ course_id: courseId, content })
+      body: JSON.stringify({ content })
     });
   }
 

@@ -208,6 +208,19 @@
 
                 UI.showLoader('جاري جلب بيانات الكورس...');
                 currentCourse = await coursatyAPI.getCourse(courseId);
+                
+                // --- التحقق من أن المستخدم غير مشترك بالفعل ---
+                try {
+                    const enrollStatus = await coursatyAPI.getEnrollment(courseId);
+                    if (enrollStatus && enrollStatus.id) {
+                        UI.hideLoader();
+                        window.location.href = `course-content.html?id=${courseId}`;
+                        return;
+                    }
+                } catch (e) {
+                    console.log('User not enrolled yet, proceeding to payment.');
+                }
+
                 UI.hideLoader();
 
                 document.getElementById('courseNameDisplay').innerText = currentCourse.title;
@@ -306,6 +319,13 @@
                 document.getElementById('mdl').classList.add('active');
                 UI.showSuccess('تم الاشتراك في الكورس بنجاح!');
             } catch (error) {
+                if (error.message && error.message.includes("Already enrolled")) {
+                    // إذا كان المشكلة فقط أنه مشترك بالفعل، نعتبرها نجاحاً ونوجهه للكورس
+                    document.getElementById('otpMdl').classList.remove('active');
+                    document.getElementById('mdl').classList.add('active');
+                    UI.showSuccess('أنت مشترك بالفعل في هذا الكورس! استمتع بالتعلم.');
+                    return;
+                }
                 vBtn.disabled = false;
                 vBtn.innerText = 'تحقق وتأكيد';
                 UI.showError(error.message || 'رمز التحقق غير صحيح');
