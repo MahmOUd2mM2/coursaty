@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: coursaty-platform
+    env: python
+    buildCommand: pip install -r coursaty_backend/requirements.txt
+    startCommand: gunicorn -w 4 -k uvicorn.workers.UvicornWorker coursaty_backend.main:app
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./coursaty.db
+      - key: ENV
+        value: prod
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
