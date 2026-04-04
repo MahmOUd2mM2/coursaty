@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link rel="icon" href="https://img.icons8.com/emoji/48/graduation-cap-emoji.png" type="image/png">
+  
+  <title>ملف الزائر | منصة كورساتي</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0f172a; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* الخلفية الحية المتداخلة */
+    .bg-animate {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 1;
+      filter: blur(80px);
+    }
+
+    .blob {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+    .blob-1 { background: #6366f1; top: -10%; left: -5%; }
+    .blob-2 { background: #f43f5e; bottom: -10%; right: -5%; }
+    .blob-3 { background: #fbbf24; top: 15%; right: 10%; }
+    .blob-4 { background: #8b5cf6; bottom: 15%; left: 5%; }
+
+    /* الكارت الزجاجي المسطح والعريض */
+    .container {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      padding: 30px 40px; 
+      border-radius: 35px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+      width: 95%;
+      max-width: 720px; 
+      color: white;
+    }
+
+    /* العنوان مع القبعة السوداء */
+    .header-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .cap-icon {
+      font-size: 40px;
+    }
+
+    h1 {
+      font-weight: 900;
+      font-size: 26px;
+      background: linear-gradient(to right, #6366f1, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.2));
+    }
+
+    /* تقسيم الحقول لعمودين */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px 30px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      font-size: 14px;
+      color: white;
+      font-family: 'Cairo';
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #fbbf24;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* حل مشكلة ألوان القائمة المنسدلة */
+    select option {
+      background-color: #1e293b;
+      color: white;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .gender-group {
+      display: flex;
+      gap: 50px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 12px;
+      border-radius: 15px;
+      justify-content: center;
+    }
+
+    .gender-option {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .gender-option input { width: auto; margin-left: 10px; margin-bottom: 0; }
+
+    .submit-container {
+      margin-top: 25px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(45deg, #6366f1, #8b5cf6);
+      color: white;
+      border: none;
+      border-radius: 18px;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'Cairo';
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+      transition: 0.3s;
+    }
+
+    button:hover { transform: translateY(-3px); opacity: 0.95; }
+
+    @media (max-width: 650px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .full-width { grid-column: span 1; }
+      .container { max-height: 90vh; overflow-y: auto; padding: 20px; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animate">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+
+  <div class="container">
+    <div class="header-wrapper">
+        <span class="cap-icon">🎓</span>
+        <h1>Visitor Profile Page</h1>
+    </div>
+
+    <form id="visitorForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>الاسم الأول:</label>
+          <input type="text" id="firstName" placeholder="First Name" required>
+        </div>
+
+        <div class="form-group">
+          <label>الاسم الأخير:</label>
+          <input type="text" id="lastName" placeholder="Last Name" required>
+        </div>
+
+        <div class="form-group">
+          <label>البريد الإلكتروني:</label>
+          <input type="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="form-group">
+          <label>تاريخ الميلاد:</label>
+          <input type="date" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label>مستوى اللغة الإنجليزية:</label>
+          <select required>
+            <option value="" disabled selected>Select Level</option>
+            <option value="no-level">No Level</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+            <option value="C2">C2</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>الجنس:</label>
+          <div class="gender-group">
+            <div class="gender-option">
+              <input type="radio" id="male" name="gender" value="male" required>
+              <label for="male">ذكر (Male)</label>
+            </div>
+            <div class="gender-option">
+              <input type="radio" id="female" name="gender" value="female" required>
+              <label for="female">أنثى (Female)</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="submit-container">
+        <button type="button" onclick="goToNextPage()">Submit & Proceed</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // الحصول على المعرف (id) من الرابط القادم من الصفحة الرئيسية
+    const urlParams = new URLSearchParams(window.location.search);
+    const courseId = urlParams.get('id');
+
+    function goToNextPage() {
+      const form = document.getElementById('visitorForm');
+      
+      if (form.reportValidity()) {
+        // تخزين اسم الزائر في ذاكرة المتصفح لعرضه لاحقاً
+        const fName = document.getElementById('firstName').value;
+        const lName = document.getElementById('lastName').value;
+        localStorage.setItem('visitorName', fName + ' ' + lName);
+
+        // الانتقال لصفحة المحتوى مع تمرير الـ id الخاص بالكورس
+        // تأكد أن اسم الملف مطابق تماماً لـ "course-content.html" (بما فيها المسافات)
+        window.location.href = `course-content.html?id=${courseId || 'default'}`; 
+      }
+    }
+  </script>
+
+</body>
+</html>

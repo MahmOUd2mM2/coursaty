@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الكورسات - Coursaty</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f3f4f6;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 28px;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #fbbf24;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .search-bar {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      display: flex;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-bar input,
+    .search-bar select {
+      padding: 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .search-bar input {
+      flex: 1;
+    }
+
+    .search-bar button {
+      padding: 12px 30px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .search-bar button:hover {
+      background: #764ba2;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .course-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      color: white;
+    }
+
+    .course-content {
+      padding: 20px;
+    }
+
+    .course-content h3 {
+      margin-bottom: 10px;
+      color: #1f2937;
+    }
+
+    .course-content p {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .course-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 15px 0;
+      padding-top: 15px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .course-price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .course-price.free {
+      color: #10b981;
+    }
+
+    .course-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #764ba2;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .stats {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 32px;
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .stat-label {
+      color: #6b7280;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    footer {
+      background: #1f2937;
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #f3f4f6;
+      border-top-color: #667eea;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🎓 Coursaty</h1>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#courses">الكورسات</a>
+      <div class="user-menu" id="userMenu">
+        <!-- سيتم ملأه بـ JavaScript -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Statistics -->
+    <div class="stats" id="stats">
+      <div class="stat-item">
+        <div class="stat-number" id="totalCourses">-</div>
+        <div class="stat-label">إجمالي الكورسات</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="enrolledCourses">-</div>
+        <div class="stat-label">كورساتك</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="userLevel">-</div>
+        <div class="stat-label">مستواك</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="userXP">-</div>
+        <div class="stat-label">نقاط الخبرة</div>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="ابحث عن كورس..."
+      />
+      <select id="categorySelect">
+        <option value="">جميع الفئات</option>
+        <option value="programming">البرمجة</option>
+        <option value="design">التصميم</option>
+        <option value="business">الأعمال</option>
+        <option value="languages">اللغات</option>
+      </select>
+      <button onclick="searchCourses()">بحث</button>
+    </div>
+
+    <!-- Courses Grid -->
+    <div id="coursesContainer" class="courses-grid">
+      <!-- سيتم ملأه بـ JavaScript -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Coursaty - منصة التعليم الإلكتروني. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <!-- Include Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/helpers.js"></script>
+
+  <script>
+    // ────────────────────────────────────────────────────
+    // Application State
+    // ────────────────────────────────────────────────────
+
+    let allCourses = [];
+    let userCourses = [];
+    let currentUser = null;
+
+    // ────────────────────────────────────────────────────
+    // Initialize Application
+    // ────────────────────────────────────────────────────
+
+    async function initializeApp() {
+      try {
+        const user = coursatyAPI.getCurrentUser();
+        
+        if (!user) {
+          // المستخدم غير مسجل دخول
+          updateUserMenu(null);
+          document.getElementById('stats').style.display = 'grid';
+        } else {
+          // المستخدم مسجل دخول
+          currentUser = user;
+          updateUserMenu(user);
+          await loadUserStats();
+        }
+
+        // تحميل جميع الكورسات
+        await loadCourses();
+      } catch (error) {
+        console.error('Failed to initialize app:', error);
+        UI.showError('فشل تحميل البيانات');
+      }
+    }
+
+    // ────────────────────────────────────────────────────
+    // User Menu
+    // ────────────────────────────────────────────────────
+
+    function updateUserMenu(user) {
+      const userMenu = document.getElementById('userMenu');
+      
+      if (!user) {
+        userMenu.innerHTML = `
+          <a href="login-register.html" class="btn btn-primary" style="padding: 8px 16px; color: white; text-decoration: none;">
+            تسجيل الدخول
+          </a>
+        `;
+      } else {
+        userMenu.innerHTML = `
+          <span id="userName" style="font-weight: 600;">مرحباً، ${user.name}</span>
+          <div class="user-avatar" onclick="showUserMenu()">👤</div>
+          <div id="userDropdown" style="
+            display: none;
+            position: absolute;
+            top: 60px;
+            left: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            min-width: 200px;
+            z-index: 1000;
+            direction: rtl;
+          ">
+            <a href="#profile" style="
+              display: block;
+              padding: 12px 20px;
+              color: #333;
+              text-decoration: none;
+              border-bottom: 1px solid #e5e7eb;
+            " onclick="openProfile()">الملف الشخصي</a>
+            <a href="#my-courses" style="
+              display: block;
+              padding: 12px 20px;
+              color: #333;
+              text-decoration: none;
+              border-bottom: 1px solid #e5e7eb;
+            " onclick="loadMyCourses()">كورساتي</a>
+            <a href="#" style="
+              display: block;
+              padding: 12px 20px;
+              color: #ef4444;
+              text-decoration: none;
+            " onclick="logout(event)">تسجيل الخروج</a>
+          </div>
+        `;
+      }
+    }
+
+    function showUserMenu() {
+      const dropdown = document.getElementById('userDropdown');
+      if (dropdown) {
+        dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+      }
+    }
+
+    // ────────────────────────────────────────────────────
+    // Load Courses
+    // ────────────────────────────────────────────────────
+
+    async function loadCourses(skip = 0, limit = 12, category = null) {
+      try {
+        UI.showLoader('جاري تحميل الكورسات...');
+        allCourses = await coursatyAPI.getCourses(skip, limit, category);
+        UI.hideLoader();
+
+        if (allCourses.length === 0) {
+          document.getElementById('coursesContainer').innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #999;">
+              <p style="font-size: 18px;">لم يتم العثور على كورسات</p>
+            </div>
+          `;
+          return;
+        }
+
+        displayCourses(allCourses);
+        updateStats();
+      } catch (error) {
+        UI.hideLoader();
+        UI.showError('فشل تحميل الكورسات');
+        console.error('Error loading courses:', error);
+      }
+    }
+
+    async function loadUserStats() {
+      try {
+        const profile = await coursatyAPI.getProfile();
+        currentUser = profile;
+
+        document.getElementById('enrolledCourses').textContent = profile.enrollments?.length || 0;
+        document.getElementById('userLevel').textContent = 
+          profile.xp_points >= 250 ? 'متقدم' :
+          profile.xp_points >= 100 ? 'متحمس' :
+          profile.xp_points >= 50 ? 'متعلم نشط' : 'مبتدئ';
+        document.getElementById('userXP').textContent = profile.xp_points || 0;
+      } catch (error) {
+        console.error('Error loading user stats:', error);
+      }
+    }
+
+    // ────────────────────────────────────────────────────
+    // Display Courses
+    // ────────────────────────────────────────────────────
+
+    function displayCourses(courses) {
+      const container = document.getElementById('coursesContainer');
+      
+      container.innerHTML = courses.map(course => `
+        <div class="course-card">
+          <div class="course-image">${getCourseEmoji(course.category)}</div>
+          <div class="course-content">
+            <h3>${course.title}</h3>
+            <p>${course.description.substring(0, 100)}...</p>
+            
+            <div class="course-info">
+              <span class="course-price ${course.is_free ? 'free' : ''}">
+                ${course.is_free ? 'مجاني' : course.price + ' ر.س'}
+              </span>
+              <span style="color: #9ca3af; font-size: 12px;">
+                ${course.lessons_count || 0} دروس
+              </span>
+            </div>
+            
+            <small style="color: #6b7280;">المدرب: ${course.instructor}</small>
+            
+            <div class="course-buttons">
+              <button class="btn btn-primary" onclick="enrollOrViewCourse(${course.id})">
+                ${isEnrolled(course.id) ? 'اذهب للكورس' : 'التسجيل'}
+              </button>
+              <button class="btn btn-secondary" onclick="viewCourseDetails(${course.id})">
+                التفاصيل
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getCourseEmoji(category) {
+      const emojis = {
+        'programming': '💻',
+        'design': '🎨',
+        'business': '📊',
+        'languages': '🌍',
+        'default': '📚'
+      };
+      return emojis[category] || emojis.default;
+    }
+
+    function isEnrolled(courseId) {
+      if (!currentUser) return false;
+      return userCourses.some(c => c.id === courseId);
+    }
+
+    // ────────────────────────────────────────────────────
+    // Actions
+    // ────────────────────────────────────────────────────
+
+    async function enrollOrViewCourse(courseId) {
+      if (!currentUser) {
+        UI.showWarning('يجب تسجيل الدخول أولاً');
+        window.location.href = 'login-register.html';
+        return;
+      }
+
+      if (isEnrolled(courseId)) {
+        alert('سيتم فتح الكورس قريباً...');
+        return;
+      }
+
+      try {
+        UI.showLoader('جاري التسجيل...');
+        await coursatyAPI.enrollCourse(courseId);
+        UI.hideLoader();
+        UI.showSuccess('تم التسجيل في الكورس بنجاح!');
+        await loadUserStats();
+        displayCourses(allCourses);
+      } catch (error) {
+        UI.hideLoader();
+        UI.showError(error.message || 'فشل التسجيل في الكورس');
+      }
+    }
+
+    function viewCourseDetails(courseId) {
+      const course = allCourses.find(c => c.id === courseId);
+      if (course) {
+        alert(`
+          الكورس: ${course.title}
+          الفئة: ${course.category}
+          المدرب: ${course.instructor}
+          عدد الدروس: ${course.lessons_count}
+          السعر: ${course.is_free ? 'مجاني' : course.price + ' ر.س'}
+        `);
+      }
+    }
+
+    function searchCourses() {
+      const searchText = document.getElementById('searchInput').value.toLowerCase();
+      const category = document.getElementById('categorySelect').value;
+
+      let filtered = allCourses.filter(course => {
+        const matchesText = course.title.toLowerCase().includes(searchText) ||
+                          course.description.toLowerCase().includes(searchText);
+        const matchesCategory = !category || course.category === category;
+        return matchesText && matchesCategory;
+      });
+
+      displayCourses(filtered);
+    }
+
+    function logout(e) {
+      e.preventDefault();
+      UI.showConfirm(
+        'هل أنت متأكد من رغبتك في تسجيل الخروج؟',
+        () => {
+          coursatyAPI.logout();
+        }
+      );
+    }
+
+    function updateStats() {
+      document.getElementById('totalCourses').textContent = allCourses.length;
+    }
+
+    // ────────────────────────────────────────────────────
+    // Initialize on Page Load
+    // ────────────────────────────────────────────────────
+
+    window.addEventListener('load', initializeApp);
+
+    // Search with enter key
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            searchCourses();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

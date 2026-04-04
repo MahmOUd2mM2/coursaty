@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع كورساتي</title>
+
+<style>
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial;margin:0;background:#f5f7fb;color:#222}
+.topbar{background:#0f172a;color:#fff;padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.topbar button{background:#2563eb;color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer}
+.topbar form{display:flex;gap:6px}
+.topbar input{padding:8px;border-radius:8px;border:1px solid #ccc}
+
+header{padding:24px;text-align:center;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+
+section{padding:24px}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.categories button{background:#e5e7eb;border:0;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:bold}
+.categories button.active{background:#2563eb;color:#fff}
+.free-btn{background:#dcfce7;color:#166534}
+.paid-btn{background:#fee2e2;color:#991b1b}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+
+.card{
+  background:#fff;
+  padding:12px;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+  text-align:center;
+  transition:.3s;
+}
+.card img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:8px;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-5px) scale(1.05); box-shadow:0 12px 30px rgba(0,0,0,.2);}
+.card strong{display:block;margin:8px 0}
+.card p{font-size:0.9em;color:#555;margin:4px 0;}
+.price{font-weight:bold}
+.price.free{color:#16a34a}
+.price:not(.free)::after{content:" جنيه"}
+
+.card button{
+  width:100%;
+  margin-top:8px;
+  background:#2563eb;
+  color:#fff;
+  border:0;
+  padding:8px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.card button:hover {
+  background:#1e40af;
+}
+
+footer{text-align:center;padding:16px;background:#0f172a;color:#fff}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+
+  <a href="صفحة تسجيل الدخول.html">
+    <button>تسجيل الدخول</button>
+  </a>
+
+  <form onsubmit="event.preventDefault();filterCourses()">
+    <input id="searchInput" placeholder="ابحث عن كورس..." onkeyup="filterCourses()">
+    <button>بحث</button>
+  </form>
+</div>
+
+<header>
+  <h1>🎓 موقع كورساتي</h1>
+</header>
+
+<section>
+<div class="categories">
+  <button class="active" onclick="setCategory('all',this)">الكل</button>
+  <button onclick="setCategory('prog',this)">برمجة</button>
+  <button onclick="setCategory('tech',this)">تكنولوجيا</button>
+  <button onclick="setCategory('lang',this)">لغات</button>
+  <button class="free-btn" onclick="setPrice('free',this)">مجاني</button>
+  <button class="paid-btn" onclick="setPrice('paid',this)">مدفوع</button>
+</div>
+
+<div class="grid" id="coursesGrid">
+
+<!-- برمجة -->
+<div class="card course-card" data-cat="prog" data-price="paid" data-img="https://images.unsplash.com/photo-1581090700227-64d5b7f3a1c4?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="Node.js"><strong>Node.js متقدم</strong><p>بناء تطبيقات Node.js متقدمة وقوية.</p><div class="price">5300</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="prog" data-price="paid" data-img="https://images.unsplash.com/photo-1611078488183-6c83d0a33a7a?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="Angular"><strong>Angular كامل</strong><p>تعلم Angular لبناء تطبيقات ويب ديناميكية.</p><div class="price">4800</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="prog" data-price="free" data-img="https://images.unsplash.com/photo-1581091215361-8c09f2c080fa?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="Bootstrap"><strong>Bootstrap من الصفر</strong><p>تصميم صفحات ويب جذابة باستخدام Bootstrap.</p><div class="price free">مجاني</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="prog" data-price="free" data-img="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="Git & GitHub"><strong>Git & GitHub</strong><p>تعلم التحكم بالإصدارات وإدارة المشاريع.</p><div class="price free">مجاني</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="prog" data-price="paid" data-img="https://images.unsplash.com/photo-1526378722484-cc5c5103c9c1?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="Python"><strong>Python للمبتدئين</strong><p>تعلم أساسيات لغة Python خطوة بخطوة.</p><div class="price">4500</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="prog" data-price="free" data-img="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="JavaScript"><strong>JavaScript شامل</strong><p>مقدمة شاملة للغة JavaScript للمبتدئين.</p><div class="price free">مجاني</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="prog" data-price="free" data-img="https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="HTML & CSS"><strong>HTML & CSS</strong><p>تعلم تصميم صفحات الويب من الصفر.</p><div class="price free">مجاني</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="prog" data-price="paid" data-img="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="React.js"><strong>React.js</strong><p>بناء واجهات حديثة باستخدام React.js.</p><div class="price">5200</div><button>اشترك</button></div>
+
+<!-- تكنولوجيا -->
+<div class="card course-card" data-cat="tech" data-price="paid" data-img="https://images.unsplash.com/photo-1605902711622-cfb43c443f6d?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="Cyber Security"><strong>Cyber Security متقدم</strong><p>حماية الأنظمة وتعلم أمن المعلومات المتقدم.</p><div class="price">6000</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="tech" data-price="paid" data-img="https://images.unsplash.com/photo-1581092334465-5e94c4b1efcd?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="Blockchain"><strong>Blockchain كامل</strong><p>تعلم تقنية البلوكشين وتطبيقاتها العملية.</p><div class="price">5500</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="tech" data-price="free" data-img="https://images.unsplash.com/photo-1600077087224-cd9c8501a27a?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="Cloud Computing"><strong>Cloud Computing أساسي</strong><p>مقدمة عن الحوسبة السحابية والخدمات الأساسية.</p><div class="price free">مجاني</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="tech" data-price="free" data-img="https://images.unsplash.com/photo-1573164574399-992f8e5c25ef?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="IoT"><strong>IoT للمبتدئين</strong><p>تعلم أساسيات إنترنت الأشياء مع مشاريع بسيطة.</p><div class="price free">مجاني</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="tech" data-price="paid" data-img="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="AI"><strong>الذكاء الاصطناعي</strong><p>مبادئ الذكاء الاصطناعي وتطبيقاته العملية.</p><div class="price">5900</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="tech" data-price="free" data-img="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="Machine Learning"><strong>Machine Learning</strong><p>تعلم أساسيات التعلم الآلي مع أمثلة عملية.</p><div class="price free">مجاني</div><button>اشترك</button></div>
+
+<!-- لغات -->
+<div class="card course-card" data-cat="lang" data-price="free" data-img="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="English"><strong>اللغة الإنجليزية</strong><p>أساسيات اللغة الإنجليزية للتواصل اليومي.</p><div class="price free">مجاني</div><button>اشترك</button></div>
+
+<div class="card course-card" data-cat="lang" data-price="paid" data-img="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=400&q=80">
+<img loading="lazy" alt="French"><strong>اللغة الفرنسية</strong><p>تعلم الفرنسية من الصفر وصولاً للإتقان.</p><div class="price">4700</div><button>اشترك</button></div>
+
+</div>
+</section>
+
+<footer>
+© 2025 موقع الكورساتي
+</footer>
+
+<script>
+let currentCat='all', priceFilter='all';
+
+// تحميل الصور
+document.querySelectorAll('.course-card').forEach(c=>{
+  c.querySelector('img').src = c.dataset.img;
+});
+
+// ترتيب الكورسات: مجانية أولاً
+function sortCourses(){
+  let grid = document.getElementById('coursesGrid');
+  let cards = Array.from(grid.children);
+  cards.sort((a,b)=>{
+    if(a.dataset.price==='free' && b.dataset.price!=='free') return -1;
+    if(a.dataset.price!=='free' && b.dataset.price==='free') return 1;
+    return 0;
+  });
+  cards.forEach(c=>grid.appendChild(c));
+}
+
+sortCourses();
+
+function setCategory(cat,btn){
+  currentCat=cat;
+  document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterCourses();
+}
+
+function setPrice(p,btn){
+  priceFilter=p;
+  document.querySelectorAll('.free-btn,.paid-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterCourses();
+}
+
+function filterCourses(){
+  let q=document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.course-card').forEach(c=>{
+    let okCat=currentCat==='all'||c.dataset.cat===currentCat;
+    let okPrice=priceFilter==='all'||c.dataset.price===priceFilter;
+    let okText=c.innerText.toLowerCase().includes(q);
+    c.style.display=(okCat&&okPrice&&okText)?'block':'none';
+  });
+}
+
+// ضبط زر "اشترك" حسب نوع الكورس
+document.querySelectorAll('.course-card').forEach(c => {
+    const btn = c.querySelector('button');
+    btn.addEventListener('click', () => {
+        if(c.dataset.price === 'paid'){
+            window.location.href = 'صفحة الدفع.html';
+        } else {
+            window.location.href = 'صفحة التعريف.html';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

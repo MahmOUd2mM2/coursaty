@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="https://img.icons8.com/emoji/48/graduation-cap-emoji.png" type="image/png">
+  <title>إنشاء حساب | منصة كورساتي</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* السكرول بار الانسيابي */
+    .form-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .form-content::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+    }
+
+    .form-content::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #8b5cf6, #fbbf24);
+      border-radius: 10px;
+      border: 2px solid rgba(15, 23, 42, 0.5);
+    }
+
+    /* الخلفية الحية */
+    .bg-animate {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+
+    .blob-1 {
+      background: #6366f1;
+      top: -5%;
+      left: -5%;
+    }
+
+    .blob-2 {
+      background: #f43f5e;
+      bottom: -5%;
+      right: -5%;
+    }
+
+    /* الحاوية الزجاجية مع معالجة الاهتزاز */
+    .main-wrapper {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      width: 100%;
+      max-width: 1150px;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+      transform: translateZ(0);
+    }
+
+    /* القسم الأيمن */
+    .side-info {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(244, 63, 94, 0.1));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .cap-container {
+      font-size: 110px;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 25px rgba(99, 102, 241, 0.6));
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-25px);
+      }
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 30%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .side-info h2 {
+      font-weight: 900;
+      font-size: 45px;
+      margin-top: 15px;
+    }
+
+    .side-info p {
+      margin-top: 15px;
+      font-size: 16px;
+      opacity: 0.9;
+      line-height: 1.8;
+    }
+
+    .steps-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 15px;
+      background: rgba(251, 191, 36, 0.15);
+      color: #fbbf24;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* القسم الأيسر */
+    .form-content {
+      flex: 1.6;
+      padding: 45px;
+      max-height: 90vh;
+      overflow-y: auto;
+      will-change: scroll-position;
+      transform: translateZ(0);
+    }
+
+    .form-title {
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 35px;
+      text-align: center;
+      background: linear-gradient(to left, #8b5cf6, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .full-row {
+      grid-column: span 2;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    input:not([type="file"]),
+    select {
+      width: 100%;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: white;
+      font-family: 'Cairo';
+      outline: none;
+      transition: 0.3s;
+    }
+
+    select option {
+      background-color: #1e293b;
+      color: white;
+    }
+
+    /* الباسورد */
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-left: 45px !important;
+    }
+
+    .password-wrapper i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .req-box {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .req-item {
+      font-size: 11px;
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.7;
+    }
+
+    .req-item.valid {
+      color: #10b981;
+      opacity: 1;
+    }
+
+    /* رفع الملفات المتوهج */
+    .file-upload-wrapper {
+      position: relative;
+      width: 100%;
+      height: 75px;
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .file-upload-wrapper:hover {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.08);
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.3);
+    }
+
+    .file-upload-wrapper input {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* الهوايات */
+    .option-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 15px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .check-item input {
+      accent-color: #fbbf24;
+    }
+
+    /* الأزرار */
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 35px;
+      align-items: stretch;
+    }
+
+    .btn-group button,
+    .btn-group .back {
+      flex: 1;
+      height: 55px;
+      border-radius: 16px;
+      border: none;
+      font-family: 'Cairo';
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.4s;
+      color: white;
+    }
+
+    .primary {
+      background: linear-gradient(45deg, #6366f1, #f43f5e);
+      box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .back {
+      background: #00a86b;
+      box-shadow: 0 10px 20px rgba(0, 168, 107, 0.2);
+    }
+
+    .secondary {
+      background: rgba(255, 255, 255, 0.1);
+      flex: 0.6 !important;
+    }
+
+    button:hover,
+    .back:hover {
+      transform: translateY(-4px);
+      filter: brightness(1.2);
+    }
+
+    @media (max-width: 950px) {
+      .main-wrapper {
+        flex-direction: column;
+      }
+
+      .side-info {
+        display: none;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-animate">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <div class="main-wrapper">
+    <div class="side-info">
+      <div class="cap-container">🎓</div>
+      <h2 class="gradient-text">انضم إلينا</h2>
+      <p>ابدا رحلتك التعليمية اليوم واحصل على شهادات في جميع المجالات<br>سجل حسابك الآن بخطوات بسيطة وسهلة.</p>
+      <div class="steps-tag"><i class="fas fa-bolt"></i> تسجيل سريع وآمن</div>
+    </div>
+
+    <div class="form-content">
+      <h3 class="form-title">Create Your Account</h3>
+
+      <form action="login.html" method="post">
+        <div class="form-grid">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="الاسم الأول" required></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="الاسم الأخير" required></div>
+          <div class="form-group full-row"><label>Email Address</label><input type="email"
+              placeholder="mail@example.com" required></div>
+          <div class="form-group full-row"><label>Phone Number (رقم الهاتف)</label><input type="tel" id="userPhone"
+              placeholder="01xxxxxxxxx" pattern="^01[0125][0-9]{8}$" title="يرجى إدخال رقم هاتف مصري صحيح (11 رقم)"
+              required></div>
+
+          <div class="form-group full-row">
+            <label>Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="mainPass" placeholder="كلمة السر" required>
+              <i class="far fa-eye" id="eyeBtn"></i>
+            </div>
+            <div class="req-box">
+              <div id="len" class="req-item"><i class="fas fa-circle"></i> 8 حروف</div>
+              <div id="up" class="req-item"><i class="fas fa-circle"></i> حرف كبير</div>
+              <div id="num" class="req-item"><i class="fas fa-circle"></i> رقم واحد</div>
+              <div id="spc" class="req-item"><i class="fas fa-circle"></i> رمز خاص</div>
+            </div>
+          </div>
+
+          <div class="form-group"><label>Date of Birth</label><input type="date"></div>
+          <div class="form-group">
+            <label>English Level</label>
+            <select required>
+              <option value="" disabled selected>اختر مستواك</option>
+              <option>No Level</option>
+              <option>A1 - Beginner</option>
+              <option>A2 - Elementary</option>
+              <option>B1 - Intermediate</option>
+              <option>B2 - Upper Intermediate</option>
+              <option>C1 - Advanced</option>
+              <option>C2 - Proficiency</option>
+            </select>
+          </div>
+
+          <div class="form-group full-row">
+            <label>Upload CV (PDF/DOC)</label>
+            <div class="file-upload-wrapper">
+              <input type="file" id="cvUp">
+              <span id="cvText">اضغط هنا لرفع الملف 📄</span>
+            </div>
+          </div>
+
+          <div class="form-group full-row">
+            <label>Hobbies (الهوايات)</label>
+            <div class="option-box">
+              <label class="check-item"><input type="checkbox"> Programming</label>
+              <label class="check-item"><input type="checkbox"> Reading</label>
+              <label class="check-item"><input type="checkbox"> Swimming</label>
+              <label class="check-item"><input type="checkbox"> Football</label>
+              <label class="check-item"><input type="checkbox"> Farming</label>
+              <label class="check-item"><input type="checkbox"> Teaching</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="reset" class="secondary">Clear</button>
+          <a href="login.html" class="back">Go Back</a>
+          <button type="submit" class="primary">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.location.href = 'login-register.html?mode=register';
+  </script>
+  <!-- Outdated script removed -->
+  <script style="display:none">
+
+    const eyeBtn = document.getElementById('eyeBtn');
+    const mainPass = document.getElementById('mainPass');
+    eyeBtn.onclick = () => {
+      const isPass = mainPass.type === 'password';
+      mainPass.type = isPass ? 'text' : 'password';
+      eyeBtn.className = isPass ? 'far fa-eye-slash' : 'far fa-eye';
+    };
+
+    const checks = {
+      len: document.getElementById('len'),
+      up: document.getElementById('up'),
+      num: document.getElementById('num'),
+      spc: document.getElementById('spc')
+    };
+    mainPass.oninput = () => {
+      const v = mainPass.value;
+      checks.len.classList.toggle('valid', v.length >= 8);
+      checks.up.classList.toggle('valid', /[A-Z]/.test(v));
+      checks.num.classList.toggle('valid', /[0-9]/.test(v));
+      checks.spc.classList.toggle('valid', /[!@#$%^&*(),.?":{}|<>]/.test(v));
+    };
+
+    document.getElementById('cvUp').onchange = function () {
+      if (this.files[0]) document.getElementById('cvText').innerText = "تم الاختيار: " + this.files[0].name + " ✅";
+    };
+
+    document.querySelector('form').onsubmit = async (e) => {
+      e.preventDefault();
+      const firstName = document.querySelector('input[placeholder="الاسم الأول"]').value;
+      const lastName = document.querySelector('input[placeholder="الاسم الأخير"]').value;
+      const email = document.querySelector('input[type="email"]').value;
+      const password = document.getElementById('mainPass').value;
+      const phone = document.getElementById('userPhone').value;
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: `${firstName} ${lastName}`,
+            email: email,
+            password: password,
+            phone: phone
+          })
+        });
+
+        if (response.ok) {
+          alert('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.');
+          window.location.href = 'صفحة تسجيل الدخول.html';
+        } else {
+          const err = await response.json();
+          alert('خطأ: ' + (err.detail || 'تعذر إنشاء الحساب'));
+        }
+      } catch (error) {
+        alert('تعذر الاتصال بالسيرفر. تأكد من تشغيل الباك أند.');
+      }
+    };
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f393.png">
+  <title>إتمام عملية الدفع | منصة كورساتي</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* السكرول بار الملون */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { 
+      background: linear-gradient(to bottom, #7e22ce, #fbbf24); 
+      border-radius: 10px; border: 2px solid #0b0f19;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; outline: none; border: none; }
+    body { font-family: 'Cairo', sans-serif; background-color: #0b0f19; min-height: 100vh; display: flex; justify-content: center; align-items: center; color: white; overflow-x: hidden; padding: 20px; transition: 0.3s; }
+
+    body.light-mode {
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    body.light-mode .container {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: #cbd5e1;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+    body.light-mode .summary {
+      background: #f1f5f9;
+      border-color: #d97706;
+    }
+    body.light-mode .summary p { border-color: #e2e8f0; color: #475569; }
+    body.light-mode .summary p strong { color: #1e293b; }
+    body.light-mode .methods label { background: #f1f5f9; color: #475569; }
+    body.light-mode .methods input:checked + label { background: rgba(217, 119, 6, 0.1); border-color: #d97706; }
+    body.light-mode input:not([type="radio"]) { background: #ffffff; border-color: #cbd5e1; color: #1e293b; }
+
+    /* الخلفية الهندسية */
+    .geometric-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .shape { position: absolute; background: linear-gradient(45deg, rgba(126, 34, 206, 0.2), rgba(251, 191, 36, 0.15)); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .shape-1 { width: 500px; height: 500px; top: -200px; left: -150px; border-radius: 60px; animation: rotateShape 25s infinite linear; }
+    .shape-2 { width: 400px; height: 400px; bottom: -100px; right: -100px; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); animation: rotateShape 30s infinite linear reverse; }
+    .shape-3 { width: 250px; height: 250px; top: 15%; right: 10%; border-radius: 50%; border: 2px dashed rgba(251, 191, 36, 0.4); animation: pulse 4s infinite alternate; }
+
+    @keyframes rotateShape { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pulse { from { transform: scale(1); opacity: 0.3; } to { transform: scale(1.1); opacity: 0.6; } }
+
+    .container { position: relative; z-index: 10; width: 100%; max-width: 800px; background: rgba(17, 24, 39, 0.82); backdrop-filter: blur(30px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 40px; padding: 40px; box-shadow: 0 50px 100px rgba(0,0,0,0.8); }
+    .gradient-title { font-weight: 900; text-align: center; margin-bottom: 25px; font-size: 35px; background: linear-gradient(90deg, #7e22ce, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .summary:hover, .coupon-container:hover, .methods label:hover, input:not([type="radio"]):hover {
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); border-color: #fbbf24 !important; transform: translateY(-2px); transition: 0.3s;
+    }
+
+    .summary { background: rgba(255, 255, 255, 0.04); padding: 25px; border-radius: 25px; border-right: 8px solid #fbbf24; margin-bottom: 30px; }
+    .summary h3 { color: #fbbf24; margin-bottom: 15px; font-size: 22px; }
+    .summary p { display: flex; justify-content: space-between; margin: 10px 0; font-size: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; }
+    .total-price { color: #fbbf24; font-weight: 900; font-size: 28px; border: none !important; margin-top: 10px; }
+
+    .coupon-container { 
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+      margin-bottom: 25px; 
+      background: rgba(0,0,0,0.3); 
+      padding: 3px 10px;
+      border-radius: 12px; 
+      border: 1px dashed rgba(251, 191, 36, 0.6); 
+    }
+    .coupon-container input { 
+      flex: 1; 
+      background: transparent !important; 
+      padding: 5px; 
+      color: white; 
+      text-align: right; 
+      font-size: 14px;
+      margin-bottom: 0 !important;
+    }
+    .apply-btn { 
+      background: #fbbf24; 
+      color: #000; 
+      height: 28px; 
+      padding: 0 15px; 
+      border-radius: 8px; 
+      font-weight: 900; 
+      cursor: pointer; 
+      font-size: 12px;
+    }
+
+    input:not([type="radio"]) { width: 100%; padding: 18px; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; color: white; font-family: 'Cairo'; margin-bottom: 20px; text-align: right; direction: rtl; }
+    input::placeholder { opacity: 0.5; color: #ccc; }
+
+    .methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px; }
+    .methods input { display: none; }
+    .methods label { background: rgba(31, 41, 55, 0.7); border: 2px solid transparent; padding: 15px 8px; border-radius: 18px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; transition: 0.3s; }
+    .methods input:checked + label { border: #fbbf24 2px solid; background: rgba(251, 191, 36, 0.1); }
+
+    .pay-btn { width: 100%; padding: 25px; background: linear-gradient(90deg, #7e22ce, #fbbf24); border-radius: 20px; color: white; font-weight: 900; font-size: 24px; cursor: pointer; transition: 0.4s; display: flex; align-items: center; justify-content: center; gap: 15px; }
+    .pay-btn:hover { transform: translateY(-7px); box-shadow: 0 20px 40px rgba(126, 34, 206, 0.5), 0 0 20px rgba(251, 191, 36, 0.4); }
+
+    .note-box { font-size: 14px; color: #fbbf24; background: rgba(251, 191, 36, 0.1); padding: 15px; border-radius: 15px; border-right: 5px solid #fbbf24; margin-bottom: 20px; text-align: right; }
+
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(10px); }
+    .modal-content { background: #111827; border: 2px solid #fbbf24; padding: 50px; border-radius: 35px; text-align: center; }
+    .active { display: flex; }
+  </style>
+</head>
+<body>
+  <button class="theme-switch" onclick="ThemeManager.toggle()" style="position: fixed; top: 20px; right: 20px; z-index: 1000; width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); color: #fbbf24; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: 0.3s;" title="تغيير المظهر">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <div class="geometric-bg">
+    <div class="shape shape-1"></div><div class="shape shape-2"></div><div class="shape shape-3"></div>
+  </div>
+
+  <div class="container">
+    <h1 class="gradient-title">إتمام عملية الدفع</h1>
+
+    <div class="summary">
+      <h3>ملخص الطلب</h3>
+      <p><span>اسم الكورس:</span> <strong id="courseNameDisplay">جاري التحميل...</strong></p>
+      <p><span>الخطة الدراسية:</span> <strong>وصول كامل (VIP)</strong></p>
+      <p id="oldPriceRow" style="display:none;"><span>السعر الأصلي:</span> <span id="oldPrice" style="text-decoration: line-through; opacity: 0.5;">0 ج.م</span></p>
+      <p id="discountRow" style="display:none;"><span>قيمة الخصم:</span> <strong style="color:#10b981;"><span id="dD">0</span>%</strong></p>
+      <p class="total-price"><span>الإجمالي النهائي:</span> <strong><span id="fD">0</span> ج.م</strong></p>
+    </div>
+
+    <div class="coupon-container">
+      <input type="text" id="cIn" placeholder="أدخل كود الخصم (مثال: FREE500)">
+      <button class="apply-btn" id="applyBtn" onclick="applyC()">تطبيق</button>
+    </div>
+
+    <form>
+      <div class="methods">
+        <input type="radio" name="p" value="card" id="c" checked><label for="c"><i class="fas fa-credit-card"></i><span>بطاقة بنكية</span></label>
+        <input type="radio" name="p" value="voda" id="v"><label for="v"><i class="fas fa-mobile-alt"></i><span>فودافون كاش</span></label>
+        <input type="radio" name="p" value="payp" id="p"><label for="p"><i class="fab fa-paypal"></i><span>باي بال</span></label>
+      </div>
+
+      <div id="card-f">
+          <input type="text" placeholder="الاسم الكامل على البطاقة">
+          <input type="tel" placeholder="رقم البطاقة (16 رقم)">
+          <div style="display:flex; gap:20px;">
+              <input type="text" placeholder="التاريخ MM/YY">
+              <input type="tel" placeholder="رمز CVV">
+          </div>
+      </div>
+      
+      <div id="voda-f" style="display:none">
+        <input type="tel" placeholder="رقم المحفظة (مثال: 010...)">
+        <div class="note-box">💡 كود التأكيد الموحد لأغراض العرض هو: <strong style="color: #fbbf24; font-size: 1.2em;">123456</strong></div>
+        <input type="text" placeholder="أدخل كود التحقق (123456)" value="123456">
+      </div>
+
+      <div id="payp-f" style="display:none">
+        <input type="email" placeholder="البريد الإلكتروني لـ PayPal">
+      </div>
+
+      <button type="button" class="pay-btn" id="sBtn"><span id="bT">تأكيد عملية الدفع الآن</span></button>
+    </form>
+  </div>
+
+  <!-- OTP Modal -->
+  <div class="modal" id="otpMdl">
+    <div class="modal-content" style="max-width: 400px;">
+      <i class="fas fa-shield-alt" style="font-size:50px; color:#fbbf24;"></i>
+      <h2 style="margin-top:20px;">التحقق من العملية</h2>
+      <p style="margin: 15px 0; color: rgba(255,255,255,0.7);">أدخل رمز التحقق (OTP) الموحد: <strong style="color: #fbbf24;">123456</strong></p>
+      <input type="text" id="otpIn" placeholder="123456" value="123456" style="text-align: center; font-size: 24px; letter-spacing: 5px; margin-bottom: 20px;">
+      <div style="display: flex; gap: 10px;">
+        <button onclick="verifyOTPAndEnroll()" style="flex: 2; padding:15px; background:#fbbf24; border-radius:12px; font-weight:900; cursor:pointer;" id="vBtn">تحقق وتأكيد</button>
+        <button onclick="document.getElementById('otpMdl').classList.remove('active')" style="flex: 1; padding:15px; background:rgba(255,255,255,0.1); border-radius:12px; color: white; cursor:pointer;">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="mdl">
+    <div class="modal-content">
+      <i class="fas fa-check-circle" style="font-size:70px; color:#10b981;"></i>
+      <h2 style="margin-top:20px;">تمت العملية بنجاح!</h2>
+      <button onclick="goToNextPage()" style="margin-top:25px; padding:15px 35px; background:#fbbf24; border-radius:12px; font-weight:900; cursor:pointer; color:#000;">
+        ابدأ التعلم الآن <i class="fas fa-arrow-left"></i>
+      </button>
+    </div>
+  </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/helpers.js"></script>
+    <script>
+        let currentCourse = null;
+
+        async function init() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const courseId = params.get('id')?.trim();
+                console.log('Payment Page - Course ID:', courseId);
+
+                if (!courseId) {
+                    window.location.href = 'الصفحة الرئيسية بعد لتحديث الاخير.html';
+                    return;
+                }
+
+                UI.showLoader('جاري جلب بيانات الكورس...');
+                currentCourse = await coursatyAPI.getCourse(courseId);
+                UI.hideLoader();
+
+                document.getElementById('courseNameDisplay').innerText = currentCourse.title;
+                document.getElementById('fD').innerText = currentCourse.price;
+            } catch (error) {
+                UI.hideLoader();
+                const msg = error.message || 'تعذر تحميل بيانات الدفع';
+                UI.showError(msg);
+                console.error('Payment Init Error:', error);
+            }
+        }
+
+        let isDiscountApplied = false;
+
+        async function applyC() {
+            if (isDiscountApplied) return;
+            const code = document.getElementById('cIn').value.trim();
+            const btn = document.getElementById('applyBtn');
+
+            if (!code) return UI.showError('يرجى إدخال كود الخصم');
+
+            try {
+                UI.showLoader('جاري التحقق من الكود...');
+                const res = await coursatyAPI.applyCoupon(code);
+                UI.hideLoader();
+
+                const discountPercent = res.discount || 0;
+                let currentPrice = parseFloat(currentCourse.price);
+                let discountAmount = (currentPrice * discountPercent) / 100;
+                let final = currentPrice - discountAmount;
+
+                document.getElementById('fD').innerText = final.toFixed(2);
+                document.getElementById('oldPrice').innerText = currentCourse.price + " ج.م";
+                document.getElementById('oldPriceRow').style.display = "flex";
+                document.getElementById('discountRow').style.display = "flex";
+                document.getElementById('dD').innerText = discountPercent;
+
+                isDiscountApplied = true;
+                btn.disabled = true;
+                btn.innerText = "تم التطبيق";
+                UI.showSuccess('تم تطبيق الخصم بنجاح! 🎉');
+            } catch (error) {
+                UI.hideLoader();
+                UI.showError(error.message || 'كود الخصم غير صحيح');
+            }
+        }
+
+        async function handlePayment() {
+            const btn = document.getElementById('sBtn');
+            const btnText = document.getElementById('bT');
+            const phone = document.querySelector('#voda-f input[type="tel"]').value;
+            const method = document.querySelector('input[name="p"]:checked').value;
+
+            btn.disabled = true;
+            btnText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري طلب الرمز...';
+
+            try {
+                // في حالة فودافون كاش نستخدم الرقم المدخل، وإلا نستخدم إيميل المستخدم
+                const identifier = method === 'voda' ? { phone } : {};
+                const res = await coursatyAPI.sendPaymentOTP(identifier);
+                
+                UI.showSuccess(res.msg);
+                document.getElementById('otpMdl').classList.add('active');
+                btn.disabled = false;
+                btnText.innerText = 'تأكيد عملية الدفع الآن';
+            } catch (error) {
+                btn.disabled = false;
+                btnText.innerText = 'تأكيد عملية الدفع الآن';
+                UI.showError(error.message || 'حدث خطأ أثناء طلب رمز التحقق');
+            }
+        }
+
+        async function verifyOTPAndEnroll() {
+            const code = document.getElementById('otpIn').value.trim();
+            const vBtn = document.getElementById('vBtn');
+            const phone = document.querySelector('#voda-f input[type="tel"]').value;
+            const method = document.querySelector('input[name="p"]:checked').value;
+
+            if (!code) return UI.showError('يرجى إدخال رمز التحقق');
+
+            vBtn.disabled = true;
+            vBtn.innerText = 'جاري التحقق...';
+
+            try {
+                // نرسل نفس المعرف المستخدم عند طلب الرمز (Phone لفودافون، أو Email للكريدت كارد)
+                const user = coursatyAPI.getCurrentUser();
+                const email = user ? user.email : null;
+                const identifier = method === 'voda' ? { phone, code } : { email, code };
+                
+                await coursatyAPI.verifyPaymentOTP(identifier);
+                
+                // بعد التحقق نجحنا، الآن نسجل في الكورس
+                await coursatyAPI.enroll(currentCourse.id);
+                
+                document.getElementById('otpMdl').classList.remove('active');
+                document.getElementById('mdl').classList.add('active');
+                UI.showSuccess('تم الاشتراك في الكورس بنجاح!');
+            } catch (error) {
+                vBtn.disabled = false;
+                vBtn.innerText = 'تحقق وتأكيد';
+                UI.showError(error.message || 'رمز التحقق غير صحيح');
+            }
+        }
+
+        function goToNextPage() {
+            if (currentCourse && currentCourse.id) {
+                window.location.href = `course-content.html?id=${currentCourse.id}`;
+            } else {
+                window.location.href = 'الصفحة الرئيسية بعد لتحديث الاخير.html';
+            }
+        }
+
+        document.querySelectorAll('input[name="p"]').forEach(r => {
+            r.onchange = () => {
+                document.getElementById('card-f').style.display = (r.value === 'card' ? 'block' : 'none');
+                document.getElementById('voda-f').style.display = (r.value === 'voda' ? 'block' : 'none');
+                document.getElementById('payp-f').style.display = (r.value === 'payp' ? 'block' : 'none');
+            }
+        });
+
+        document.getElementById('sBtn').onclick = handlePayment;
+        window.onload = init;
+    </script>
+</body>
+</html>

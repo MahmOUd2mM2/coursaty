@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f393.png">
+    <title id="pageTitle">لوحة المشاهدة | منصة كورساتي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-color: #f1f5f9;
+            --desc-color: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --header-bg: rgba(15, 23, 42, 0.85);
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --primary-blue: #4895ef;
+            --accent-gold: #fbbf24;
+            --btn-text: #ffffff;
+        }
+
+        body.light-mode {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --desc-color: #64748b;
+            --border-color: #cbd5e1;
+            --header-bg: rgba(255, 255, 255, 0.9);
+            --input-bg: #f1f5f9;
+            --primary-blue: #2563eb;
+            --accent-gold: #d97706;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 10px; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            border: none;
+            transition: 0.3s;
+        }
+
+        body {
+            font-family: "Cairo", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(72, 149, 239, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(251, 191, 36, 0.05) 0%, transparent 40%);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 24px;
+            font-weight: 900;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            color: var(--primary-blue);
+        }
+
+        main {
+            padding: 25px;
+            max-width: 1100px;
+            margin: auto;
+            position: relative;
+        }
+
+        .dashboard-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .progress-container {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--primary-blue);
+            box-shadow: 0 0 15px var(--primary-blue);
+            transition: 1s ease-in-out;
+        }
+
+        .course-title {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--text-color), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .course-desc {
+            font-size: 18px;
+            color: var(--desc-color);
+            margin-bottom: 50px;
+            border-right: 4px solid var(--primary-blue);
+            padding-right: 20px;
+            line-height: 1.8;
+        }
+
+        .video-item {
+            background: var(--card-bg);
+            margin-bottom: 40px;
+            padding: 0;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+        .video-item:hover { border-color: var(--primary-blue); }
+
+        .video-item-content { padding: 30px; }
+
+        iframe {
+            width: 100%;
+            aspect-ratio: 16/9;
+            display: block;
+        }
+
+        .complete-btn {
+            margin-top: 20px;
+            padding: 14px 28px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--primary-blue);
+            color: var(--primary-blue);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 800;
+            font-family: 'Cairo';
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .complete-btn:hover { background: var(--primary-blue); color: white; }
+        .complete-btn.active { background: #10b981 !important; border-color: #10b981 !important; color: white !important; }
+
+        .final-resource-box {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 30px;
+            border: 2px dashed var(--accent-gold);
+            text-align: center;
+            margin: 80px 0;
+        }
+
+        .download-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 40px;
+            background: var(--accent-gold);
+            color: var(--bg-color);
+            border-radius: 15px;
+            font-weight: 900;
+            text-decoration: none;
+            margin-top: 25px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .download-link:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(251, 191, 36, 0.3); }
+
+        .comment-section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .comment-input {
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: white;
+            font-family: 'Cairo';
+            margin-bottom: 20px;
+        }
+
+        .comment-btn {
+            padding: 14px 45px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            font-family: 'Cairo';
+        }
+
+        .back-home-button {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+            padding: 16px 40px;
+            border-radius: 15px;
+            font-weight: 900;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+        }
+        .back-home-button:hover { background: var(--primary-blue); color: white; }
+
+        .video-item.locked {
+            opacity: 0.6;
+            filter: grayscale(1);
+            pointer-events: none;
+        }
+
+        .locked-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent-gold);
+            z-index: 10;
+        }
+        .locked-overlay i {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .locked-overlay span {
+            font-size: 18px;
+            font-weight: 900;
+        }
+    </style>
+</head>
+
+<body id="bodyTag">
+
+    <div class="theme-switch" onclick="toggleTheme()" id="themeBtn"><i class="fas fa-moon"></i></div>
+
+    <div class="geometric-bg">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <header id="headerTitle">منصة التعلم الذكي</header>
+
+    <main>
+        <div class="dashboard-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="welcomeMsg" style="font-size: 22px; font-weight: 900;">جاري التحميل...</span>
+                <span style="color: #fbbf24; font-weight: 900; font-size: 19px;">إنجازك: <span
+                        id="progText">0</span>%</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progBar"></div>
+            </div>
+        </div>
+
+        <h1 class="course-title" id="courseDisplayName">اسم الكورس</h1>
+        <p class="course-desc" id="courseDescription">جاري تحميل وصف المسار التعليمي...</p>
+
+        <ul class="video-list" id="videoContainer"></ul>
+
+        <div class="final-resource-box">
+            <h3 style="color: #fbbf24; font-size: 26px; font-weight: 900;">🎁 هديتك لنهاية الكورس</h3>
+            <p style="margin: 15px 0; color: var(--desc-color); font-size: 17px; line-height: 1.6;">
+                مبروك يا بطل! لقد أتممت مجهوداً رائعاً في هذا المسار.
+                يمكنك الآن تحميل الملخص الشامل للكورس بالكامل في ملف PDF واحد،
+                ليكون مرجعك الدائم في أي وقت للمراجعة والاحتراف.
+            </p>
+            <a href="#" class="download-link"><i class="fas fa-file-pdf"></i> تحميل الملخص الشامل (PDF)</a>
+        </div>
+
+        <div class="comment-section">
+            <h3 style="font-size: 24px; color: #fbbf24;"><i class="fas fa-comments"></i> ساحة النقاش والاستفسارات:</h3>
+            <div style="margin-top: 25px;">
+                <input type="text" class="comment-input" placeholder="اكتب استفسارك هنا واضغط Enter للارسال..."
+                    id="commentInput">
+                <button class="comment-btn" onclick="addComment()">نشر التعليق</button>
+            </div>
+
+            <div id="commentsList" style="margin-top: 30px;">
+                <div
+                    style="background:rgba(251, 191, 36, 0.08); padding:20px; border-radius:15px; border-right:5px solid #fbbf24;">
+                    <strong style="color:#fbbf24">نظام المنصة:</strong> أهلاً بك! ابدأ بكتابة أول سؤال لك الآن.
+                </div>
+            </div>
+        </div>
+
+        <div class="back-btn-container">
+            <a href="الصفحة الرئيسية بعد لتحديث الاخير.html" class="back-home-button">
+                <i class="fas fa-arrow-right"></i> العودة للوحة التحكم الرئيسية
+            </a>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/helpers.js"></script>
+    <script>
+        function toggleTheme() {
+            ThemeManager.toggle();
+        }
+
+        function extractVideoId(url) {
+            if (!url) return "";
+            let videoId = url;
+            if (videoId.includes('v=')) {
+                videoId = videoId.split('v=')[1].split('&')[0];
+            } else if (videoId.includes('/embed/')) {
+                videoId = videoId.split('/embed/')[1].split('?')[0];
+            } else if (videoId.includes('youtu.be/')) {
+                videoId = videoId.split('youtu.be/')[1].split('?')[0];
+            } else {
+                videoId = videoId.split('/').pop().split('?')[0];
+            }
+            return videoId;
+        }
+
+        let totalLessons = 0;
+        let completedLessons = new Set();
+
+        async function init() {
+            try {
+                // 0. التحقق من تسجيل الدخول من خلال العميل
+                const user = await coursatyAPI.getProfile().catch(() => null);
+                if (!user) {
+                    alert('يجب تسجيل الدخول أولاً لمشاهدة محتوى الكورس.');
+                    window.location.href = 'login-register.html';
+                    return;
+                }
+
+                // 1. استقبال الـ ID من الرابط
+                const urlParams = new URLSearchParams(window.location.search);
+                const courseId = urlParams.get('id')?.trim();
+                console.log('Course Content Page - Course ID:', courseId);
+
+                if (!courseId) {
+                    window.location.href = 'الصفحة الرئيسية بعد لتحديث الاخير.html';
+                    return;
+                }
+
+                // 2. جلب بيانات الكورس والدروس
+                UI.showLoader('جاري تحميل محتوى الكورس...');
+                const course = await coursatyAPI.getCourse(courseId);
+                const lessons = await coursatyAPI.getLessons(courseId);
+                UI.hideLoader();
+
+                // 3. تحديث النصوص
+                document.getElementById('courseDisplayName').innerText = course.title;
+                document.getElementById('headerTitle').innerText = course.title;
+                document.getElementById('pageTitle').innerText = `${course.title} | منصة كورساتي`;
+                document.getElementById('welcomeMsg').innerText = `مرحباً بك يا ${user.name} في كورس ${course.title}! 👋`;
+                document.getElementById('courseDescription').innerText = course.description;
+
+                totalLessons = lessons.length;
+                const container = document.getElementById('videoContainer');
+                container.innerHTML = "";
+
+                lessons.forEach((lesson, index) => {
+                    const isDone = lesson.is_completed;
+                    if(isDone) completedLessons.add(lesson.id.toString()); // Ensure string for consistency
+
+                    // Logic: Locked if not first and previous not done
+                    let isLocked = false;
+                    if (index > 0) {
+                        const prevLesson = lessons[index - 1];
+                        if (!prevLesson.is_completed && !completedLessons.has(prevLesson.id.toString())) {
+                            isLocked = true;
+                        }
+                    }
+
+                    container.innerHTML += `
+                    <li class="video-item ${isLocked ? 'locked' : ''}" id="lesson-${lesson.id}">
+                        ${isLocked ? `
+                        <div class="locked-overlay">
+                            <i class="fas fa-lock"></i>
+                            <span>أكمل الدرس السابق للفتح</span>
+                        </div>
+                        ` : ''}
+                        <iframe src="https://www.youtube.com/embed/${extractVideoId(lesson.video_url)}" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen 
+                                loading="lazy"></iframe>
+                        <div style="padding:15px 0;">
+                            <h4 style="color:#fbbf24">${index + 1}. ${lesson.title}</h4>
+                            <button class="complete-btn ${isDone ? 'active' : ''}" ${isLocked ? 'disabled' : ''} onclick="toggleComplete('${lesson.id}', this)">
+                                <i class="fas fa-check-circle"></i> ${isDone ? 'مكتمل ✅' : 'تحديد كـ تمت المشاهدة'}
+                            </button>
+                        </div>
+                    </li>`;
+                });
+
+                updateProgressBar();
+
+                // جلب التعليقات
+                loadComments(courseId);
+
+            } catch (error) {
+                UI.hideLoader();
+                const msg = error.message || 'حدث خطأ أثناء تحميل المحتوى';
+                UI.showError(msg);
+                console.error('Course Content Init Error:', error);
+            }
+
+            document.getElementById('commentInput').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') addComment();
+            });
+        }
+
+        function updateProgressBar() {
+            const p = totalLessons > 0 ? Math.round((completedLessons.size / totalLessons) * 100) : 0;
+            document.getElementById('progBar').style.width = p + "%";
+            document.getElementById('progText').innerText = p;
+        }
+
+        async function toggleComplete(lessonId, btn) {
+            try {
+                if (completedLessons.has(lessonId)) {
+                    // بالفعل مكتمل، لا نحتاج لتغييره هنا أو نضيف منطق التراجع
+                } else {
+                    await coursatyAPI.completeLesson(lessonId);
+                    completedLessons.add(lessonId.toString());
+                    btn.classList.add('active');
+                    btn.innerHTML = '<i class="fas fa-check-circle"></i> مكتمل ✅';
+                    updateProgressBar();
+                    UI.showSuccess('أحسنت! واصل التقدم 🚀');
+                    
+                    // Unlock next lesson if exists
+                    init(); // Re-render to apply locking changes
+                }
+            } catch (error) {
+                UI.showError('تعذر تحديث الحالة');
+            }
+        }
+
+        async function loadComments(courseId) {
+            try {
+                const comments = await coursatyAPI.getComments(courseId);
+                const list = document.getElementById('commentsList');
+                list.innerHTML = "";
+                comments.forEach(comment => {
+                    const div = document.createElement('div');
+                    div.style.cssText = "background:rgba(255, 255, 255, 0.05); padding:20px; border-radius:15px; margin-bottom:15px; border-right:5px solid #fbbf24;";
+                    div.innerHTML = `<strong style="color:#fbbf24">${comment.user_name}:</strong> ${comment.content}`;
+                    list.appendChild(div);
+                });
+            } catch (e) {}
+        }
+
+        async function addComment() {
+            const courseId = new URLSearchParams(window.location.search).get('id');
+            const input = document.getElementById('commentInput');
+            const val = input.value;
+            if (!val.trim()) return;
+
+            try {
+                await coursatyAPI.addComment(courseId, val);
+                input.value = "";
+                loadComments(courseId);
+                UI.showSuccess('تم نشر تعليقك');
+            } catch (error) {
+                const msg = (error.getLocalizedMessage && error.getLocalizedMessage()) || 'فشل نشر التعليق';
+                UI.showError(msg);
+            }
+        }
+
+        window.onload = init;
+    </script>
+</body>
+
+</html>

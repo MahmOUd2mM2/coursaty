@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# VS Code
+.vscode/
+
+# Database
+# coursaty.db  # Commented out so the demo data is preserved in git for graduation
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Misc
+.idea/
+*.log
